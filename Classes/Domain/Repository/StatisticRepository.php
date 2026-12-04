@@ -29,9 +29,7 @@ use Slub\DigasFeManagement\Domain\Model\Statistic;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Extbase\Object\ObjectManager;
 use TYPO3\CMS\Extbase\Persistence\Generic\Mapper\DataMapper;
-use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 
 /**
@@ -92,7 +90,7 @@ class StatisticRepository extends Repository
      *
      * @return array
      */
-    public function findForFilter($dateFrom = null, $dateTo = null, $feUserUid = null): array
+    public function findForFilter(?string $dateFrom = null, ?string $dateTo = null, ?int $feUserUid = null): array
     {
         $queryBuilder = $this->createStatisticQuery();
         $filterConditions = [];
@@ -110,8 +108,8 @@ class StatisticRepository extends Repository
         }
         // @phpstan-ignore-next-line
         $rows = $queryBuilder->where(...$filterConditions)
-            ->execute()
-            ->fetchAll();
+            ->executeQuery()
+            ->fetchAllAssociative();
 
         return $this->dataMapQueryResult($rows);
     }
@@ -145,7 +143,7 @@ class StatisticRepository extends Repository
     protected function dataMapQueryResult(array $rows): array
     {
         /** @var DataMapper $dataMapper */
-        $dataMapper = GeneralUtility::makeInstance(ObjectManager::class)->get(DataMapper::class);
+        $dataMapper = GeneralUtility::makeInstance(DataMapper::class);
 
         return $dataMapper->map(Statistic::class, $rows);
     }
@@ -157,7 +155,7 @@ class StatisticRepository extends Repository
      *
      * @return array
      */
-    public function findForStatistic($feUserUid = null): array
+    public function findForStatistic(?int $feUserUid = null): array
     {
         $queryBuilder = $this->createStatisticQuery();
 
@@ -165,10 +163,9 @@ class StatisticRepository extends Repository
             $queryBuilder->where($queryBuilder->expr()->eq('fe_user', $feUserUid));
         }
         // @phpstan-ignore-next-line
-        $rows = $queryBuilder->execute()->fetchAll();
+        $rows = $queryBuilder->executeQuery()->fetchAllAssociative();
 
         return $this->dataMapQueryResult($rows);
-
     }
 
 
@@ -178,9 +175,9 @@ class StatisticRepository extends Repository
      * @param int $feUserUid
      * @param int $documentId
      *
-     * @return QueryResultInterface
+     * @return Statistic|null
      */
-    public function findOneByFeUserAndDocument(int $feUserUid, int $documentId)
+    public function findOneByFeUserAndDocument(int $feUserUid, int $documentId): ?Statistic
     {
         $query = $this->createQuery();
 

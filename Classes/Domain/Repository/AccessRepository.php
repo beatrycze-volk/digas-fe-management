@@ -25,7 +25,7 @@ namespace Slub\DigasFeManagement\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
-use Doctrine\DBAL\DBALException;
+use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\DBAL\Driver\Exception;
 use PDO;
 use Slub\DigasFeManagement\Domain\Model\Access;
@@ -77,7 +77,7 @@ class AccessRepository extends Repository
             $query->logicalAnd([
                 $query->equals('fe_user', $feUserId),
             ]))
-            ->execute()
+            ->executeQuery()
             ->toArray();
     }
 
@@ -137,7 +137,7 @@ class AccessRepository extends Repository
             )
             ->from($this->tableName)
             ->orderBy($this->tableName . '.rejected','ASC')
-            ->execute()
+            ->executeQuery()
             ->fetchAllAssociative();
 
         $rejectedQueryBuilder->getRestrictions()->removeByType(HiddenRestriction::class);
@@ -150,7 +150,7 @@ class AccessRepository extends Repository
                 $rejectedQueryBuilder->expr()->eq($this->tableName . '.fe_user', $rejectedQueryBuilder->createNamedParameter($feUserId, PDO::PARAM_INT))
             )
             ->from($this->tableName)
-            ->execute()
+            ->executeQuery()
             ->fetchAllAssociative();
 
         $rows = array_merge($rows, $rejectedRows);
@@ -188,7 +188,7 @@ class AccessRepository extends Repository
             )
             ->from($this->tableName)
             ->groupBy($this->tableName . '.fe_user')
-            ->execute()
+            ->executeQuery()
             ->fetchAllAssociative();
 
         $rejectedQueryBuilder->getRestrictions()->removeByType(HiddenRestriction::class);
@@ -201,7 +201,7 @@ class AccessRepository extends Repository
             )
             ->from($this->tableName)
             ->groupBy($this->tableName . '.fe_user')
-            ->execute()
+            ->executeQuery()
             ->fetchAllAssociative();
 
         $rows = array_values(array_reduce(
@@ -238,7 +238,7 @@ class AccessRepository extends Repository
             )
             ->from($this->tableName)
             ->groupBy($this->tableName . '.fe_user')
-            ->execute()
+            ->executeQuery()
             ->fetchAllAssociative();
 
         $dataMapper = GeneralUtility::makeInstance(DataMapper::class);
@@ -269,7 +269,7 @@ class AccessRepository extends Repository
                 $queryBuilder->expr()->eq($this->tableName . '.fe_user', $feUserId)
             )
             ->from($this->tableName)
-            ->execute()
+            ->executeQuery()
             ->fetchAllAssociative();
 
         $dataMapper = GeneralUtility::makeInstance(DataMapper::class);
