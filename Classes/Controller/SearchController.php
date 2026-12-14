@@ -101,7 +101,7 @@ class SearchController extends AbstractController
         if ($this->user !== null && $this->user->getUid()) {
             $searchParams = RequestUtility::getParameter('tx_dlf_search');
 
-            $searchParameters = is_array($searchParams) ? ($searchParams['searchParameter'] ?? null) : null;
+            $searchParameters = is_array($searchParams) ? ($searchParams['search'] ?? null) : null;
             if (is_array($searchParameters) && array_key_exists('query', $searchParameters) && array_key_exists('fulltext', $searchParameters)) {
                 $arguments = $this->request->getArguments();
 
