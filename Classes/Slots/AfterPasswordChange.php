@@ -30,7 +30,8 @@ use In2code\Femanager\Utility\HashUtility;
 use In2code\Femanager\Utility\StringUtility;
 use Slub\DigasFeManagement\Domain\Model\User;
 use Slub\DigasFeManagement\Domain\Repository\UserRepository;
-use TYPO3\CMS\Core\Exception;
+use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
 use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
@@ -82,9 +83,19 @@ class AfterPasswordChange
      */
     public function createUserNotifyMail($changePassword, $passwordPasswordController)
     {
+        $userId = (int) GeneralUtility::makeInstance(Context::class)
+            ->getPropertyFromAspect('frontend.user', 'id', 0);
+        if ($userId <= 0) {
+            return;
+        }
+
+        $userToUpdate = $this->userRepository->findByUid($userId);
+        if (!$userToUpdate instanceof User) {
+            return;
+        }
 
         //check if confirmation mail was already sent
-        if ($GLOBALS['TSFE']->fe_user->user['pw_changed_on_confirmation'] === 0) {
+        if (!$userToUpdate->getPwChangedOnConfirmation()) {
 
             // get settings for femanager mail service
             $this->settings = $this->configurationManager->getConfiguration(
@@ -93,11 +104,6 @@ class AfterPasswordChange
             // get config for femanager mail service
             $this->config = $this->configurationManager->getConfiguration(
                 ConfigurationManagerInterface::CONFIGURATION_TYPE_FULL_TYPOSCRIPT)['plugin.']['tx_femanager.']['settings.'] ?? [];
-
-            /**
-             * @var User $userToUpdate
-             */
-            $userToUpdate = $this->userRepository->findByUid($GLOBALS['TSFE']->fe_user->user['uid']);
 
             //send mail service from fe Manger
             $this->sendMail($userToUpdate);

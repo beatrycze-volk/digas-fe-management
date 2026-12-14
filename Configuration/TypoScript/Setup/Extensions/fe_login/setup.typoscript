@@ -82,7 +82,7 @@ plugin.tx_felogin_login {
 }
 
 # change logout form labels if temp user
-[usergroup('{$femanager.kitodoTempUserGroup}')]
+[frontend.user.userGroupIds in [{$femanager.kitodoTempUserGroup}]]
     page.headerData.100100101 = TEXT
     page.headerData.100100101 {
         value (

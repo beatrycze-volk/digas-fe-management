@@ -34,6 +34,7 @@ use TYPO3\CMS\Core\Messaging\FlashMessageService;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
+use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 use Slub\DigasFeManagement\Utility\RequestUtility;
 
 /**
@@ -72,9 +73,11 @@ class ExtendController extends AbstractController
             $this->view->assign('checkYes', true);
         }
 
+        $feUser = $this->request->getAttribute('frontend.user');
+
         // check if fe_user exists OR cookie for private usage is set
         // return empty string
-        if ($user || $GLOBALS["TSFE"]->fe_user->getKey("ses", $this->settings['dialog']['cookieName'])) {
+        if ($user || ($feUser instanceof FrontendUserAuthentication && $feUser->getKey("ses", $this->settings['dialog']['cookieName']))) {
             $this->view->assign('hideDialog', true);
             return $this->htmlResponse();
         }
@@ -85,8 +88,10 @@ class ExtendController extends AbstractController
         //check if cookie for private usage should be set --> redirect
         if (isset($arguments['setCookie'])) {
             //set cookie for private user
-            $GLOBALS["TSFE"]->fe_user->setKey("ses", $this->settings['dialog']['cookieName'], true);
-            return $this->redirectToKitodoView(['tx_dlf' => $kitodoParams]);
+            if ($feUser instanceof FrontendUserAuthentication) {
+                $feUser->setKey("ses", $this->settings['dialog']['cookieName'], true);
+                return $this->redirectToKitodoView(['tx_dlf' => $kitodoParams]);
+            }
         }
 
         //add assets

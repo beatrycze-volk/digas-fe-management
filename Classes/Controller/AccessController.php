@@ -31,8 +31,10 @@ use Slub\DigasFeManagement\Domain\Model\User;
 use Slub\DigasFeManagement\Domain\Repository\AccessRepository;
 use Slub\DigasFeManagement\Domain\Repository\KitodoDocumentRepository;
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Http\ForwardResponse;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
 use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
@@ -460,20 +462,17 @@ class AccessController extends AbstractController
      */
     protected function isAdminAccessGranted(): bool
     {
-        $isAdmin = false;
+        $context = GeneralUtility::makeInstance(Context::class);
+        $contextGroupIds = $context->getPropertyFromAspect('frontend.user', 'groupIds', []);
 
         // first check, if we are allowed to access this action (be part of feUserAdminGroups)
         $feUserAdminGroups = array_intersect(
-            explode(',', $GLOBALS['TSFE']->fe_user->user['usergroup']),
-            explode(',', $this->settings['feUserAdminGroups'])
+            array_map('intval', is_array($contextGroupIds) ? $contextGroupIds : explode(',', (string) $contextGroupIds)),
+            array_map('intval', array_filter(explode(',', (string) ($this->settings['feUserAdminGroups'] ?? ''))))
         );
 
         // if user is not part of the admin user group, he can only see its own requests
-        if (!empty($feUserAdminGroups)) {
-            $isAdmin = true;
-        }
-
-        return $isAdmin;
+        return !empty($feUserAdminGroups);
     }
 
 }

@@ -27,7 +27,7 @@ namespace Slub\DigasFeManagement\Hooks;
 
 use Slub\DigasFeManagement\Domain\Model\User;
 use Slub\DigasFeManagement\Domain\Repository\UserRepository;
-use TYPO3\CMS\Core\Exception;
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
 use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
@@ -41,7 +41,7 @@ class FeUserHook {
     /**
      * @var ?User $user
      */
-    protected ?User $user;
+    protected ?User $user = null;
 
     /**
      * @var UserRepository $userRepository
@@ -60,9 +60,16 @@ class FeUserHook {
      */
     public function initUserRepository()
     {
+        $this->user = null;
+        $userId = (int) GeneralUtility::makeInstance(Context::class)
+            ->getPropertyFromAspect('frontend.user', 'id', 0);
+        if ($userId <= 0) {
+            return;
+        }
+
         $this->userRepository = GeneralUtility::makeInstance(UserRepository::class);
         $this->persistenceManager = GeneralUtility::makeInstance(PersistenceManager::class);
-        $this->user = $this->userRepository->findByUid($GLOBALS['TSFE']->fe_user->user['uid']);
+        $this->user = $this->userRepository->findByUid($userId);
     }
 
     /**
@@ -73,18 +80,20 @@ class FeUserHook {
      */
     public function checkChangedUsername(&$params)
     {
+        $this->initUserRepository();
+        if (!$this->user instanceof User) {
+            return $params['content'];
+        }
+
         //
         // detect if user is "temporary" and therefore linked to another account
         // that has requested to changed username / email
         //
-        if ($GLOBALS['TSFE']->fe_user->user['old_account']) {
-            //initialize UserRepository
-            $this->initUserRepository();
-
+        if ($this->user->getOldAccount() > 0) {
             //test if user exists
             /** @var User $userToChange */
             $userToChange = $this->userRepository->findByUid($this->user->getOldAccount());
-            if ($userToChange !== null) {
+            if ($userToChange instanceof User) {
 
                 //set new values to existing user record
                 $userToChange->setEmail($this->user->getEmail());
@@ -122,12 +131,10 @@ class FeUserHook {
      */
     public function unsetInactiveMessageTstamp()
     {
+        $this->initUserRepository();
+
         //check if inactivemessage_tstamp is set - and reset
-        if ($GLOBALS['TSFE']->fe_user->user['inactivemessage_tstamp']) {
-
-            //initialize UserRepository
-            $this->initUserRepository();
-
+        if ($this->user instanceof User && $this->user->getInactivemessageTstamp() !== null) {
             $this->user->setInactivemessageTstamp(NULL);
 
             //update
@@ -147,10 +154,15 @@ class FeUserHook {
      */
     public function loginUser(User $user): void
     {
-        $GLOBALS['TSFE']->fe_user->checkPid = 0;
-        $GLOBALS['TSFE']->fe_user->createUserSession(['uid' => $user->getUid()]);
-        $GLOBALS['TSFE']->fe_user->user = $GLOBALS['TSFE']->fe_user->fetchUserSession();
-        $GLOBALS['TSFE']->fe_user->fetchGroupData();
-        $GLOBALS['TSFE']->fe_user->setAndSaveSessionData('temp_fe_typo_user', TRUE);
+        $feUser = $GLOBALS['TSFE']->fe_user ?? null;
+        if ($feUser === null) {
+            return;
+        }
+
+        $feUser->checkPid = 0;
+        $feUser->createUserSession(['uid' => $user->getUid()]);
+        $feUser->user = $feUser->fetchUserSession();
+        $feUser->fetchGroupData();
+        $feUser->setAndSaveSessionData('temp_fe_typo_user', TRUE);
     }
 }

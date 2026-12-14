@@ -87,7 +87,8 @@ class KitodoSessionViewHelper extends AbstractConditionViewHelper
         }
 
         //cookie is set
-        return (bool)$GLOBALS["TSFE"]->fe_user->getKey("ses", $arguments['cookieName']);
+        $feUser = $GLOBALS['TSFE']->fe_user ?? null;
+        return $feUser !== null && (bool) $feUser->getKey("ses", $arguments['cookieName']);
     }
 
     public static function verdict(array $arguments, RenderingContextInterface $renderingContext): bool
