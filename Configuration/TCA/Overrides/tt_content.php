@@ -1,112 +1,109 @@
 <?php
-/**
- * Femanager extend: disable user
- */
+
+/***************************************************************
+ *  Copyright notice
+ *
+ *  (c) 2026 SLUB Dresden <typo3@slub-dresden.de>
+ *  All rights reserved
+ *
+ *  This script is part of the TYPO3 project. The TYPO3 project is
+ *  free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  The GNU General Public License can be found at
+ *  http://www.gnu.org/copyleft/gpl.html.
+ *
+ *  This script is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  This copyright notice MUST APPEAR in all copies of the script!
+ ***************************************************************/
+
+if (!defined('TYPO3')) {
+    die('Access denied.');
+}
+
+$extensionName = 'DigasFeManagement';
+
+$excludeList = 'select_key';
+$addList = 'pi_flexform';
+
+$flexFormsPathPrefix = 'FILE:EXT:digas_fe_management/Configuration/FlexForms/';
+
+// Plugin "Extend Femanager": disable user
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'Slub.DigasFeManagement',
+    $extensionName,
     'Femanagerextended',
     'DiGA.Sax Extend Femanager'
 );
 
-/**
- * Extend search: save, list, delete
- */
+// Plugin "Extend Search": save, list, delete
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'Slub.DigasFeManagement',
+    $extensionName,
     'Search',
     'DiGA.Sax Extend Search'
 );
 
-
-/**
- * Flexform
- */
-$pluginSignature = 'digasfemanagement_search';
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['digasfemanagement_search'] = 'pi_flexform';
+$plugin = 'digasfemanagement_search';
+$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$plugin] = $addList;
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-    $pluginSignature,
-    'FILE:EXT:digas_fe_management/Configuration/FlexForms/FlexFormSearch.xml'
+    $plugin,
+    $flexFormsPathPrefix . 'FlexFormSearch.xml'
 );
 
-/**
- * Disable non needed fields in tt_content
- */
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['digasfemanagement_administration'] = 'select_key';
 
-
-/**
- * Femanager Administration
- */
+// Plugin Femanager Administration
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'Slub.DigasFeManagement',
+    $extensionName,
     'Administration',
     'DiGA.Sax Administration'
 );
 
-/**
- * Flexform
- */
-$pluginSignature = 'digasfemanagement_administration';
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['digasfemanagement_administration'] = 'pi_flexform';
+$plugin = 'digasfemanagement_administration';
+$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist'][$plugin] = $excludeList;
+$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$plugin] = $addList;
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-    $pluginSignature,
-    'FILE:EXT:digas_fe_management/Configuration/FlexForms/FlexFormAdministration.xml'
+    $plugin,
+    $flexFormsPathPrefix . 'FlexFormAdministration.xml'
 );
 
-/**
- * Femanager Access Kitodo Documents
- */
+// Plugin Femanager Access Kitodo Documents
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'Slub.DigasFeManagement',
+    $extensionName,
     'Access',
     'DiGA.Sax Access Kitodo Documents'
 );
 
-/**
- * Disable non needed fields in tt_content
- */
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['digasfemanagement_administration'] = 'select_key';
-
-/**
- * Femanager User Statistic
- */
+// Plugin Femanager User Statistic
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'Slub.DigasFeManagement',
+    $extensionName,
     'Statistic',
     'DiGA.Sax Statistic'
 );
 
-/**
- * Flexform
- */
-$pluginSignature = 'digasfemanagement_statistic';
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['digasfemanagement_statistic'] = 'pi_flexform';
+$plugin = 'digasfemanagement_statistic';
+$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist'][$plugin] = $excludeList;
+$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$plugin] = $addList;
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-    $pluginSignature,
-    'FILE:EXT:digas_fe_management/Configuration/FlexForms/FlexFormStatistic.xml'
+    $plugin,
+    $flexFormsPathPrefix . 'FlexFormStatistic.xml'
 );
 
 
-/**
- * Femanager Basket Kitodo Documents
- */
+// Plugin Femanager Basket Kitodo Documents
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'Slub.DigasFeManagement',
+    $extensionName,
     'Basket',
     'DiGA.Sax Basket'
 );
 
-/**
- * Flexform
- */
-$pluginSignature = 'digasfemanagement_basket';
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['digasfemanagement_basket'] = 'pi_flexform';
+$plugin = 'digasfemanagement_basket';
+$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$plugin] = $addList;
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-    $pluginSignature,
-    'FILE:EXT:digas_fe_management/Configuration/FlexForms/FlexFormBasket.xml'
+    $plugin,
+    $flexFormsPathPrefix . 'FlexFormBasket.xml'
 );
-
-/**
- * Disable non needed fields in tt_content
- */
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['digasfemanagement_statistic'] = 'select_key';
