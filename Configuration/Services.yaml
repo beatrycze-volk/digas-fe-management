@@ -66,3 +66,8 @@ services:
             - name: event.listener
               identifier: "digasFeManagement/loginAfterInvitation"
               event: In2code\Femanager\Event\InviteUserUpdateEvent
+
+    Slub\DigasFeManagement\Updates\MigrateSwitchableControllerActions:
+      tags:
+        - name: install.upgradewizard
+          identifier: migrateDigasFeManagementSwitchableControllerActions
