@@ -11,7 +11,6 @@
 				<type>array</type>
 				<el>
 					<settings.view>
-						<TCEforms>
 							<label>LLL:EXT:digas_fe_management/Resources/Private/Language/locallang_db.xlf:flexform.main.view</label>
 							<onChange>reload</onChange>
 							<config>
@@ -38,7 +37,6 @@
 								<maxitems>1</maxitems>
 								<size>1</size>
 							</config>
-						</TCEforms>
 					</settings.view>
 				</el>
 			</ROOT>

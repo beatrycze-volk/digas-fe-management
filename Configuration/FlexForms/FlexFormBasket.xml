@@ -9,8 +9,6 @@
 					<sheetTitle>LLL:EXT:digas_fe_management/Resources/Private/Language/locallang_db.xlf:flexform.main.title</sheetTitle>
 				</TCEforms>
 				<type>array</type>
-				<el>
-				</el>
 			</ROOT>
 		</main>
 	</sheets>

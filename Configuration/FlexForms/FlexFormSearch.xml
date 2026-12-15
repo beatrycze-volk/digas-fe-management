@@ -11,7 +11,6 @@
 				<type>array</type>
 				<el>
 					<settings.view>
-						<TCEforms>
 							<label>LLL:EXT:digas_fe_management/Resources/Private/Language/locallang_db.xlf:flexform.main.view</label>
 							<onChange>reload</onChange>
 							<config>
@@ -34,7 +33,6 @@
 								<maxitems>1</maxitems>
 								<size>1</size>
 							</config>
-						</TCEforms>
 					</settings.view>
 				</el>
 			</ROOT>
@@ -48,25 +46,20 @@
 				<type>array</type>
 				<el>
 					<settings.list.filterActivate>
-						<TCEforms>
 							<label>LLL:EXT:femanager/Resources/Private/Language/locallang_db.xlf:flexform.list.filter</label>
 							<config>
 								<type>check</type>
 								<default>0</default>
 							</config>
-						</TCEforms>
 					</settings.list.filterActivate>
                     <settings.list.pagination>
-                        <TCEforms>
                             <label>LLL:EXT:digas_fe_management/Resources/Private/Language/locallang_db.xlf:flexform.list.pagination</label>
                             <config>
                                 <type>check</type>
                                 <default>0</default>
                             </config>
-                        </TCEforms>
                     </settings.list.pagination>
 					<settings.list.limitPerPage>
-						<TCEforms>
 							<label>LLL:EXT:digas_fe_management/Resources/Private/Language/locallang_db.xlf:flexform.list.limitPerPage</label>
 							<config>
 								<type>input</type>
@@ -74,10 +67,8 @@
 								<size>4</size>
 								<default>50</default>
 							</config>
-						</TCEforms>
 					</settings.list.limitPerPage>
 					<settings.list.orderby>
-						<TCEforms>
 							<label>LLL:EXT:femanager/Resources/Private/Language/locallang_db.xlf:flexform.list.orderby</label>
 							<config>
 								<type>select</type>
@@ -99,10 +90,8 @@
 								<maxitems>1</maxitems>
 								<size>1</size>
 							</config>
-						</TCEforms>
 					</settings.list.orderby>
 					<settings.list.sorting>
-						<TCEforms>
 							<label>LLL:EXT:femanager/Resources/Private/Language/locallang_db.xlf:flexform.list.sorting</label>
 							<config>
 								<type>select</type>
@@ -120,10 +109,8 @@
 								<maxitems>1</maxitems>
 								<size>1</size>
 							</config>
-						</TCEforms>
 					</settings.list.sorting>
 					<settings.list.usergroup>
-						<TCEforms>
 							<label>LLL:EXT:femanager/Resources/Private/Language/locallang_db.xlf:flexform.list.usergroup</label>
 							<config>
 								<type>select</type>
@@ -136,7 +123,6 @@
 								<foreign_table_where>AND fe_groups.deleted = 0 AND fe_groups.hidden = 0 order by fe_groups.title</foreign_table_where>
 								<allowNonIdValues>1</allowNonIdValues>
 							</config>
-						</TCEforms>
 					</settings.list.usergroup>
 				</el>
 			</ROOT>
