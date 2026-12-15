@@ -15,7 +15,11 @@ finishers:
           replyToRecipients:
               "{email}": ""
           addHtmlPart: true
-          templatePathAndFilename: "EXT:digas_fe_management/Resources/Private/Extensions/Form/EmailToReceiver{@format}.html"
+          templateName: EmailToReceiver
+          templateRootPaths:
+              10: "EXT:digas_fe_management/Resources/Private/Extensions/Form/"
+          layoutRootPaths:
+              10: "EXT:digas_fe_management/Resources/Private/Layouts/"
       identifier: EmailToReceiver
     - options:
           subject: finisher.EmailToSender.subject
@@ -27,7 +31,11 @@ finishers:
           replyToRecipients:
               example@example.com: ""
           addHtmlPart: true
-          templatePathAndFilename: "EXT:digas_fe_management/Resources/Private/Extensions/Form/EmailToSender{@format}.html"
+          templateName: EmailToSender
+          templateRootPaths:
+              10: "EXT:digas_fe_management/Resources/Private/Extensions/Form/"
+          layoutRootPaths:
+              10: "EXT:digas_fe_management/Resources/Private/Layouts/"
       identifier: EmailToSender
     - options:
           subject: finisher.Confirmation.message
