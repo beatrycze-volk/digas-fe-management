@@ -29,13 +29,15 @@ class SaveSearch {
   sendRequest() {
     let that = this,
         XMLHttp,
-        params = this.saveSearchTitle.name+'='+this.saveSearchTitle.value;
+        params = new URLSearchParams();
 
+    params.append(this.saveSearchTitle.name, this.saveSearchTitle.value);
+    params.append('tx_digasfemanagement_search[action]', 'create');
 
     //read search params from search form
     $.each($('.tx-dlf-search-form').serializeArray(), function(index, value) {
       if (value.name != 'tx_dlf[hashed]' && value.name != 'tx_dlf[encrypted]') {
-        params+= '&'+value.name+'='+value.value;
+        params.append(value.name, value.value);
       }
     });
 
@@ -48,7 +50,7 @@ class SaveSearch {
 
     XMLHttp.open("POST", '/?type=199988', true);
     XMLHttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-    XMLHttp.send(params);
+    XMLHttp.send(params.toString());
   }
 }
 

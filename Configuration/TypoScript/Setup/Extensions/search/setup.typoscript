@@ -12,7 +12,7 @@ saveSearchAjaxRequest {
         admPanel = 0
     }
 
-    10 = USER
+    10 = USER_INT
     10 {
         userFunc = TYPO3\CMS\Extbase\Core\Bootstrap->run
         extensionName = DigasFeManagement
