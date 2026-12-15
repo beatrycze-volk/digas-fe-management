@@ -25,9 +25,11 @@ namespace Slub\DigasFeManagement\ViewHelpers;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
+use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\Exception\AspectNotFoundException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractConditionViewHelper;
 
@@ -77,22 +79,28 @@ class KitodoSessionViewHelper extends AbstractConditionViewHelper
      *
      * @throws AspectNotFoundException
      */
-    protected static function evaluateCondition($arguments = null)
+    protected static function evaluateCondition($arguments = null, ?FrontendUserAuthentication $feUser = null)
     {
         $user = GeneralUtility::makeInstance(Context::class)->getPropertyFromAspect('frontend.user', 'id', 0) > 0;
 
-        //user is logged in
         if ($user) {
             return true;
         }
 
-        //cookie is set
-        $feUser = $GLOBALS['TSFE']->fe_user ?? null;
         return $feUser !== null && (bool) $feUser->getKey("ses", $arguments['cookieName']);
     }
 
     public static function verdict(array $arguments, RenderingContextInterface $renderingContext): bool
     {
-        return static::evaluateCondition($arguments);
+        $request = null;
+        if ($renderingContext->hasAttribute(ServerRequestInterface::class)) {
+            $request = $renderingContext->getAttribute(ServerRequestInterface::class);
+        } elseif (method_exists($renderingContext, 'getRequest')) {
+            $request = $renderingContext->getRequest();
+        }
+        $frontendUser = $request instanceof ServerRequestInterface ? $request->getAttribute('frontend.user') : null;
+        $feUser = $frontendUser instanceof FrontendUserAuthentication ? $frontendUser : null;
+
+        return static::evaluateCondition($arguments, $feUser);
     }
 }

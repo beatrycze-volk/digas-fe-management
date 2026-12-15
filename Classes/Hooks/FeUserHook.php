@@ -25,6 +25,7 @@ namespace Slub\DigasFeManagement\Hooks;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
+use Psr\Http\Message\ServerRequestInterface;
 use Slub\DigasFeManagement\Domain\Model\User;
 use Slub\DigasFeManagement\Domain\Repository\UserRepository;
 use TYPO3\CMS\Core\Context\Context;
@@ -32,6 +33,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
 use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
 use TYPO3\CMS\Extbase\Persistence\Generic\PersistenceManager;
+use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 
 /**
  * Class FeUserHook
@@ -154,15 +156,21 @@ class FeUserHook {
      */
     public function loginUser(User $user): void
     {
-        $feUser = $GLOBALS['TSFE']->fe_user ?? null;
-        if ($feUser === null) {
+        $request = $GLOBALS['TYPO3_REQUEST'] ?? null;
+        if (!($request instanceof ServerRequestInterface)) {
             return;
         }
 
-        $feUser->checkPid = 0;
+        $feUser = $request->getAttribute('frontend.user');
+        if (!($feUser instanceof FrontendUserAuthentication)) {
+            return;
+        }
+
+        $feUser->checkPid = false;
         $feUser->createUserSession(['uid' => $user->getUid()]);
-        $feUser->user = $feUser->fetchUserSession();
-        $feUser->fetchGroupData();
+        $feUser->start($request);
+        $feUser->fetchGroupData($request);
+        $feUser->enforceNewSessionId();
         $feUser->setAndSaveSessionData('temp_fe_typo_user', TRUE);
     }
 }
