@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Slub\DigasFeManagement\Updates;
 
+use TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -105,14 +106,14 @@ final class MigrateSwitchableControllerActions implements UpgradeWizardInterface
 
         $migrated = false;
         foreach ($flexFormData['data'] as &$sheet) {
-            if (!isset($sheet['lDEF']) || !is_array($sheet['lDEF'])) {
+            if (!is_array($sheet)) {
                 continue;
             }
-            foreach ($sheet['lDEF'] as &$language) {
-                if (!is_array($language)) {
+            foreach ($sheet as &$languageFields) {
+                if (!is_array($languageFields)) {
                     continue;
                 }
-                $legacySetting = $language['switchableControllerActions'] ?? null;
+                $legacySetting = $languageFields['switchableControllerActions'] ?? null;
                 if (!is_array($legacySetting)) {
                     continue;
                 }
@@ -127,7 +128,7 @@ final class MigrateSwitchableControllerActions implements UpgradeWizardInterface
                     continue;
                 }
 
-                $settingsView = $language['settings.view'] ?? [];
+                $settingsView = $languageFields['settings.view'] ?? [];
                 if (!is_array($settingsView)) {
                     continue;
                 }
@@ -135,17 +136,17 @@ final class MigrateSwitchableControllerActions implements UpgradeWizardInterface
                 $currentView = $settingsView['vDEF'] ?? '';
                 if (!is_string($currentView) || $currentView === '') {
                     $settingsView['vDEF'] = $view;
-                    $language['settings.view'] = $settingsView;
+                    $languageFields['settings.view'] = $settingsView;
                 }
 
-                unset($language['switchableControllerActions']);
+                unset($languageFields['switchableControllerActions']);
                 $migrated = true;
             }
-            unset($language);
+            unset($languageFields);
         }
         unset($sheet);
 
-        return $migrated ? GeneralUtility::array2xml($flexFormData, '', 0, 'T3FlexForms') : null;
+        return $migrated ? GeneralUtility::makeInstance(FlexFormTools::class)->flexArray2Xml($flexFormData) : null;
     }
 
     private function getConnectionPool(): ConnectionPool
