@@ -48,7 +48,7 @@ class InvitationController extends \In2code\Femanager\Controller\InvitationContr
     public function initializeCreateAction(): void
     {
         if ($this->arguments->hasArgument('user')) {
-            // Workaround to avoid php7 warnings of wrong type hint.
+            // Workaround to avoid PHP warnings of wrong type hint.
             /** @var Argument $user */
             $user = $this->arguments['user'];
             $user->setDataType(User::class);
@@ -69,8 +69,7 @@ class InvitationController extends \In2code\Femanager\Controller\InvitationContr
     }
 
     /**
-     * Reapply the usergroup from TypoScript forceValues, which the femanager 7.5.5
-     * sanitizer drops for new records.
+     * Reapply invitation forceValues after femanager 8.4.3 and 13.4.2 sanitizes user groups in createAction.
      *
      * @param \In2code\Femanager\Domain\Model\User $user
      *
@@ -97,11 +96,12 @@ class InvitationController extends \In2code\Femanager\Controller\InvitationContr
     public function initializeUpdateAction(): void
     {
         if ($this->arguments->hasArgument('user')) {
-            // Workaround to avoid php7 warnings of wrong type hint.
+            // Workaround to avoid PHP warnings of wrong type hint.
             /** @var Argument $user */
             $user = $this->arguments['user'];
             $user->setDataType(User::class);
         }
+        parent::initializeUpdateAction();
     }
 
     /**
