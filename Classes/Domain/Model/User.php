@@ -193,12 +193,23 @@ class User extends \In2code\Femanager\Domain\Model\User
     /**
      * Sets the mustChangePassword
      *
-     * @param bool $mustChangePassword
+     * @param bool|string $mustChangePassword
      *
      * @return void
      */
-    public function setMustChangePassword(bool $mustChangePassword): void
+    public function setMustChangePassword(bool|string $mustChangePassword): void
     {
+        if (is_string($mustChangePassword)) {
+            $mustChangePassword = filter_var(
+                $mustChangePassword,
+                FILTER_VALIDATE_BOOLEAN,
+                FILTER_NULL_ON_FAILURE
+            );
+            if ($mustChangePassword === null) {
+                throw new \InvalidArgumentException('mustChangePassword must be a boolean value.');
+            }
+        }
+
         $this->mustChangePassword = $mustChangePassword;
     }
 
