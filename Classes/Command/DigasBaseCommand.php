@@ -29,6 +29,7 @@ use Slub\DigasFeManagement\Domain\Model\Access;
 use Slub\DigasFeManagement\Domain\Model\User;
 use Slub\DigasFeManagement\Domain\Repository\AccessRepository;
 use Slub\DigasFeManagement\Domain\Repository\UserRepository;
+use Slub\DigasFeManagement\Utility\TypoScriptSettingsProvider;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -37,7 +38,6 @@ use TYPO3\CMS\Core\Exception;
 use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\MathUtility;
-use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\PersistenceManager;
 use TYPO3\CMS\Fluid\View\StandaloneView;
 
@@ -63,9 +63,9 @@ class DigasBaseCommand extends Command
     protected PersistenceManager $persistenceManager;
 
     /**
-     * @var ConfigurationManagerInterface
+     * @var TypoScriptSettingsProvider
      */
-    protected ConfigurationManagerInterface $configurationManager;
+    protected TypoScriptSettingsProvider $typoScriptSettingsProvider;
 
     /**
      * @var SymfonyStyle
@@ -91,13 +91,13 @@ class DigasBaseCommand extends Command
         UserRepository $userRepository,
         AccessRepository $accessRepository,
         PersistenceManager $persistenceManager,
-        ConfigurationManagerInterface $configurationManager,
+        TypoScriptSettingsProvider $typoScriptSettingsProvider,
         ?string $name = null
     ) {
         $this->userRepository = $userRepository;
         $this->accessRepository = $accessRepository;
         $this->persistenceManager = $persistenceManager;
-        $this->configurationManager = $configurationManager;
+        $this->typoScriptSettingsProvider = $typoScriptSettingsProvider;
         parent::__construct($name);
     }
 
@@ -111,10 +111,7 @@ class DigasBaseCommand extends Command
     {
         parent::initialize($input, $output);
 
-        $typoScriptConfiguration = $this->configurationManager->getConfiguration(
-            ConfigurationManagerInterface::CONFIGURATION_TYPE_FULL_TYPOSCRIPT
-        );
-        $extSettings = $typoScriptConfiguration['plugin.']['tx_femanager.']['settings.'];
+        $extSettings = $this->typoScriptSettingsProvider->getFeManagerSettings();
         if (!empty($extSettings)) {
             $this->settings = $extSettings;
             $this->userRepository->setStoragePid($this->settings['pids.']['feUsers']);
