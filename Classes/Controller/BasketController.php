@@ -243,10 +243,9 @@ class BasketController extends AbstractController
                 }
             }
 
-            setcookie('dlf-requests', '[]', 0, '/');
-
             $message = !empty($this->requestParams['message']) ? $this->requestParams['message'] : '';
             $this->sendRequestAccessMail($documents, $message);
+            setcookie('dlf-requests', '[]', 0, '/');
 
             $this->addFlashMessage(
                 LocalizationUtility::translate(
@@ -308,7 +307,8 @@ class BasketController extends AbstractController
             StringUtility::makeEmailArray($this->settings['adminEmail'], $this->settings['adminName']),
             'Dokumentfreigabe beantragt',
             $variables,
-            $this->config['requestKitodoAccess.']['email.']
+            $this->config['requestKitodoAccess.']['email.'],
+            $this->request
         );
 
         //mail to user
@@ -318,7 +318,8 @@ class BasketController extends AbstractController
             StringUtility::makeEmailArray($this->settings['adminEmail'], $this->settings['adminName']),
             'Dokumentfreigabe beantragt',
             $variables,
-            $this->config['requestKitodoAccessUser.']['email.']
+            $this->config['requestKitodoAccessUser.']['email.'],
+            $this->request
         );
 
         return $mailSentAdmin;

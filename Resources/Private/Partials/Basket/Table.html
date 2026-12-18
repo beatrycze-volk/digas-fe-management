@@ -2,14 +2,14 @@
     <thead>
         <tr>
             <th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">
-                <f:translate key="basket.table.recordId"/>
+                <f:translate key="basket.table.recordId" extensionName="digas_fe_management"/>
             </th>
             <th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">
-                <f:translate key="basket.table.title"/>
+                <f:translate key="basket.table.title" extensionName="digas_fe_management"/>
             </th>
             <f:if condition="{showRemoveLink}">
                 <th style="padding: 10px; text-align: left; border-bottom: 2px solid #ddd;">
-                    <f:translate key="basket.table.actions"/>
+                    <f:translate key="basket.table.actions" extensionName="digas_fe_management"/>
                 </th>
             </f:if>
         </tr>
@@ -31,7 +31,7 @@
                 <f:if condition="{showRemoveLink}">
                     <td style="padding: 10px; border-bottom: 1px solid #eee;">
                         <a class="fe-management-basket-remove-link" data-id="{document.recordId}" href="javascript:void(0)">
-                            <f:translate key="basket.table.actions.remove" />
+                            <f:translate key="basket.table.actions.remove" extensionName="digas_fe_management" />
                         </a>
                     </td>
                 </f:if>

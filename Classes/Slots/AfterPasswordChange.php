@@ -33,6 +33,7 @@ use Slub\DigasFeManagement\Domain\Repository\UserRepository;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
+use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
 use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
 
@@ -106,7 +107,7 @@ class AfterPasswordChange
                 ConfigurationManagerInterface::CONFIGURATION_TYPE_FULL_TYPOSCRIPT)['plugin.']['tx_femanager.']['settings.'] ?? [];
 
             //send mail service from fe Manger
-            $this->sendMail($userToUpdate);
+            $this->sendMail($userToUpdate, $passwordPasswordController->getRequest());
 
             //confirm, password was changed
             $userToUpdate->setPwChangedOnConfirmation(true);
@@ -127,8 +128,9 @@ class AfterPasswordChange
      * as found in In2code\Femanager\Controller\AbstractController, line 222ff
      *
      * @param User|null $user
+     * @param RequestInterface|null $request
      */
-    public function sendMail(?User $user = null)
+    public function sendMail(?User $user = null, ?RequestInterface $request = null): void
     {
         if (!empty($this->settings) && !empty($this->config) && $user) {
             $variables = ['user' => $user, 'settings' => $this->settings, 'hash' => HashUtility::createHashForUser($user)];
@@ -142,7 +144,8 @@ class AfterPasswordChange
                 ),
                 'Profile creation',
                 $variables,
-                $this->config['new.']['email.']['createUserNotifyAfterPwChange.']
+                $this->config['new.']['email.']['createUserNotifyAfterPwChange.'],
+                $request
             );
         }
     }

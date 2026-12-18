@@ -175,7 +175,8 @@ class ExtendController extends AbstractController
                     ),
                     'Your account has been disabled',
                     $variables,
-                    $this->config['disable.']['email.']
+                    $this->config['disable.']['email.'],
+                    $this->request
                 );
 
                 // second disable the account
