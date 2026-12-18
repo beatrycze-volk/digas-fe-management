@@ -1,6 +1,9 @@
 parameters:
   ignoreErrors:
     - '#Call to an undefined method Slub\\DigasFeManagement\\Controller\\AdministrationController::addDefaultViewVariables\(\)\.#'
+    - message: '#(Class|Call to method createSettingsAndSetupConditions\(\) on an unknown class|Call to method createSetupConfigOrFullSetup\(\) on an unknown class) TYPO3\\CMS\\Core\\TypoScript\\FrontendTypoScriptFactory.*#'
+      identifier: class.notFound
+      path: ../Classes/Utility/TypoScriptSettingsProvider.php
   level: 5
   paths:
     - ../Classes/
