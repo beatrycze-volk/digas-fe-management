@@ -111,7 +111,7 @@ class Access extends AbstractEntity
      *
      * @var string
      */
-    protected string $rejectedReason;
+    protected string $rejectedReason = '';
 
     /**
      * informUser
