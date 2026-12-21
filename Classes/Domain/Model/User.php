@@ -50,7 +50,7 @@ class User extends \In2code\Femanager\Domain\Model\User
     /**
      * @var \DateTime|null
      */
-    protected ?\DateTime $inactivemessageTstamp;
+    protected ?\DateTime $inactivemessageTstamp = null;
 
     /**
      * Locale setting (sys_language_uid)
