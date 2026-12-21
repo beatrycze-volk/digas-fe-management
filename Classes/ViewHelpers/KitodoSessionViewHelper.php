@@ -92,10 +92,10 @@ class KitodoSessionViewHelper extends AbstractConditionViewHelper
 
     public static function verdict(array $arguments, RenderingContextInterface $renderingContext): bool
     {
-        $request = null;
-        if ($renderingContext->hasAttribute(ServerRequestInterface::class)) {
+        $request = $GLOBALS['TYPO3_REQUEST'] ?? null;
+        if (!($request instanceof ServerRequestInterface) && $renderingContext->hasAttribute(ServerRequestInterface::class)) {
             $request = $renderingContext->getAttribute(ServerRequestInterface::class);
-        } elseif (method_exists($renderingContext, 'getRequest')) {
+        } elseif (!($request instanceof ServerRequestInterface) && method_exists($renderingContext, 'getRequest')) {
             $request = $renderingContext->getRequest();
         }
         $frontendUser = $request instanceof ServerRequestInterface ? $request->getAttribute('frontend.user') : null;

@@ -66,10 +66,10 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['locallangXMLOverride']['EXT:femanager/Resour
     'DigasFeManagement',
     'Femanagerextended',
     [
-        \Slub\DigasFeManagement\Controller\ExtendController::class => 'disable,dialog'
+        \Slub\DigasFeManagement\Controller\ExtendController::class => 'dialog,disable'
     ],
     [
-        \Slub\DigasFeManagement\Controller\ExtendController::class => 'disable,dialog'
+        \Slub\DigasFeManagement\Controller\ExtendController::class => 'dialog,disable'
     ]
 );
 
