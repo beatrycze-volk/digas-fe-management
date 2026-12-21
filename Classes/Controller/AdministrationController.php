@@ -183,21 +183,16 @@ class AdministrationController extends AbstractController
     {
         if (!empty($user->getUid())) {
             $this->eventDispatcher->dispatch(new BeforeUserStatusChangeEvent($user, $this, (bool)$setActiveState));
+            $status = $setActiveState
+                ? Log::STATUS_ADMINISTRATION_PROFILE_ACTIVATE
+                : Log::STATUS_ADMINISTRATION_PROFILE_DEACTIVATE;
             $logUtility = GeneralUtility::makeInstance(LogUtility::class);
-            $logUtility->log(Log::STATUS_ADMINISTRATION_PROFILE_DEACTIVATE, $user);
-            if ($setActiveState) {
-                $flashMessageText = ExtbaseLocalizationUtility::translate(
-                    'tx_femanager_domain_model_log.state.' . Log::STATUS_ADMINISTRATION_PROFILE_ACTIVATE,
-                    'digas_fe_management',
-                    [$user->getEmail()]
-                );
-            } else {
-                $flashMessageText = ExtbaseLocalizationUtility::translate(
-                    'tx_femanager_domain_model_log.state.' . Log::STATUS_ADMINISTRATION_PROFILE_DEACTIVATE,
-                    'digas_fe_management',
-                    [$user->getEmail()]
-                );
-            }
+            $logUtility->log($status, $user);
+            $flashMessageText = ExtbaseLocalizationUtility::translate(
+                'tx_femanager_domain_model_log.state.' . $status,
+                'digas_fe_management',
+                [$user->getEmail()]
+            );
             $this->addFlashMessage($flashMessageText);
 
             $user->setDisable(!$setActiveState);

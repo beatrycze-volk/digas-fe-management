@@ -184,6 +184,14 @@
 				<source>Profile creation request</source>
 				<target>Profilerstellungsanfrage</target>
 			</trans-unit>
+			<trans-unit id="tx_femanager_domain_model_log.state.10001">
+				<source>User with username "%s" deactivated.</source>
+				<target>Nutzer mit der E-Mail-Adresse "%s" wurde deaktiviert.</target>
+			</trans-unit>
+			<trans-unit id="tx_femanager_domain_model_log.state.10002">
+				<source>User with username "%s" activated.</source>
+				<target>Nutzer mit der E-Mail-Adresse "%s" wurde aktiviert.</target>
+			</trans-unit>
 			<trans-unit id="tx_femanager_domain_model_log.state.200">
 				<source>Update</source>
 				<target>Aktualisierung</target>
