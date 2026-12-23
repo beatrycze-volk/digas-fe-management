@@ -111,7 +111,7 @@ class Search extends AbstractEntity
      */
     public function getSearchParams(): array
     {
-        return json_decode($this->searchParams);
+        return json_decode($this->searchParams, true);
     }
 
     /**
