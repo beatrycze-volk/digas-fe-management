@@ -140,8 +140,4 @@ $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['felogin']['login_confirmed'] = [
     'Slub\DigasFeManagement\Hooks\FeUserHook->unsetInactiveMessageTstamp'
 ];
 
-$GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['felogin']['postProcContent'] = [
-    'Slub\DigasFeManagement\Hooks\FeUserHook->checkChangedUsername'
-];
-
 // fe_change_pwd PSR-14 event listener is registered via Configuration/Services.yaml

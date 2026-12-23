@@ -67,6 +67,13 @@ services:
               identifier: "digasFeManagement/loginAfterInvitation"
               event: In2code\Femanager\Event\InviteUserUpdateEvent
 
+    Slub\DigasFeManagement\EventListener\ChangeEmailAfterConfirmationEventListener:
+        public: false
+        tags:
+            - name: event.listener
+              identifier: "digasFeManagement/changeEmailAfterConfirmation"
+              event: In2code\Femanager\Event\FinalCreateEvent
+
     Slub\DigasFeManagement\Updates\MigrateSwitchableControllerActions:
       tags:
         - name: install.upgradewizard
