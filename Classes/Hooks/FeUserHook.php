@@ -25,74 +25,24 @@ namespace Slub\DigasFeManagement\Hooks;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
-use Slub\DigasFeManagement\Domain\Model\User;
-use Slub\DigasFeManagement\Domain\Repository\UserRepository;
+use Slub\DigasFeManagement\Service\InactiveMessageTstampUpdater;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
-use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
-use TYPO3\CMS\Extbase\Persistence\Generic\PersistenceManager;
 
 /**
  * Class FeUserHook
  */
-class FeUserHook {
-
-    /**
-     * @var ?User $user
-     */
-    protected ?User $user = null;
-
-    /**
-     * @var UserRepository $userRepository
-     */
-    protected UserRepository $userRepository;
-
-    /**
-     * @var PersistenceManager $persistenceManager
-     */
-    protected PersistenceManager $persistenceManager;
-
-    /**
-     * initialize UserRepository
-     *
-     * @return void
-     */
-    public function initUserRepository()
-    {
-        $this->user = null;
-        $userId = (int) GeneralUtility::makeInstance(Context::class)
-            ->getPropertyFromAspect('frontend.user', 'id', 0);
-        if ($userId <= 0) {
-            return;
-        }
-
-        $this->userRepository = GeneralUtility::makeInstance(UserRepository::class);
-        $this->persistenceManager = GeneralUtility::makeInstance(PersistenceManager::class);
-        $this->user = $this->userRepository->findByUid($userId);
-    }
-
+class FeUserHook
+{
     /**
      * unset inactivemessage_tstamp on login
      *
      * @return void
-     *
-     * @throws IllegalObjectTypeException
-     * @throws UnknownObjectException
      */
-    public function unsetInactiveMessageTstamp()
+    public function unsetInactiveMessageTstamp(): void
     {
-        $this->initUserRepository();
-
-        //check if inactivemessage_tstamp is set - and reset
-        if ($this->user instanceof User && $this->user->getInactivemessageTstamp() !== null) {
-            $this->user->setInactivemessageTstamp(NULL);
-
-            //update
-            $this->userRepository->update($this->user);
-
-            //persist
-            $this->persistenceManager->persistAll();
-        }
+        $userId = (int) GeneralUtility::makeInstance(Context::class)
+            ->getPropertyFromAspect('frontend.user', 'id', 0);
+        GeneralUtility::makeInstance(InactiveMessageTstampUpdater::class)->unsetForUserId($userId);
     }
 }

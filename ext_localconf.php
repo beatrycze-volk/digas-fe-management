@@ -135,9 +135,11 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['locallangXMLOverride']['EXT:femanager/Resour
     ]
 );
 
-// fe_login hooks
-$GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['felogin']['login_confirmed'] = [
-    'Slub\DigasFeManagement\Hooks\FeUserHook->unsetInactiveMessageTstamp'
-];
+// TYPO3 12 fallback; TYPO3 13 handles this through AfterUserLoggedInEvent.
+if (version_compare(TYPO3_version, '13.0.0', '<')) {
+    $GLOBALS['TYPO3_CONF_VARS']['EXTCONF']['felogin']['login_confirmed'] = [
+        'Slub\DigasFeManagement\Hooks\FeUserHook->unsetInactiveMessageTstamp'
+    ];
+}
 
 // fe_change_pwd PSR-14 event listener is registered via Configuration/Services.yaml

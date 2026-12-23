@@ -74,6 +74,13 @@ services:
               identifier: "digasFeManagement/changeEmailAfterConfirmation"
               event: In2code\Femanager\Event\FinalCreateEvent
 
+    Slub\DigasFeManagement\EventListener\AfterFrontendUserLoggedInEventListener:
+        public: false
+        tags:
+            - name: event.listener
+              identifier: "digasFeManagement/afterFrontendUserLoggedIn"
+              event: TYPO3\CMS\Core\Authentication\Event\AfterUserLoggedInEvent
+
     Slub\DigasFeManagement\Updates\MigrateSwitchableControllerActions:
       tags:
         - name: install.upgradewizard
